@@ -40,10 +40,40 @@ async function startGame() {
       `You have selected ${difficultyName} difficulty. You have ${lives} attempts to guess the number.`,
     );
     console.log("Let's start the game!");
-    // Game logic would go here, but it's not implemented in this snippet
+    const targetNumber = Math.floor(Math.random() * 100) + 1;
+    let attempts = 0;
+
+    while (lives > 0) {
+      const guess = await rl.question("Enter your guess: ");
+      const guessNumber = parseInt(guess, 10);
+      if (isNaN(guessNumber) || guessNumber < 1 || guessNumber > 100) {
+        console.log("Please enter a valid number between 1 and 100.");
+        continue;
+      }
+      attempts++;
+      if (guessNumber === targetNumber) {
+        console.log(
+          `Congratulations! You guessed the correct number, ${targetNumber}, in ${attempts} attempts!`,
+        );
+        return;
+      } else if (guessNumber < targetNumber) {
+        console.log("Too low! Try again.");
+      } else {
+        console.log("Too high! Try again.");
+      }
+      lives--;
+      console.log(`You have ${lives} lives left.`);
+    }
+    if (lives === 0) {
+      console.log(
+        `Game over! You ran out of lives. The number was ${targetNumber}.`,
+      );
+    }
   } catch (error) {
     console.error("An error occurred:", error);
   } finally {
     rl.close();
   }
 }
+
+startGame();
